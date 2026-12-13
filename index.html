@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Explore Nikit Mathur’s portfolio in sales and digital marketing, featuring selected work, expertise, and professional experience."
+    />
+    <meta name="theme-color" content="#090909" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Nikit Mathur — Sales & Digital Marketing Specialist" />
+    <meta
+      property="og:description"
+      content="Explore Nikit Mathur’s portfolio in sales and digital marketing."
+    />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Nikit Mathur — Sales & Digital Marketing Specialist" />
+    <meta
+      name="twitter:description"
+      content="Explore Nikit Mathur’s portfolio in sales and digital marketing."
+    />
+    <title>Nikit Mathur — Sales & Digital Marketing Specialist</title>
+    <script>
+      try {
+        const savedTheme = localStorage.getItem('nikit-theme')
+        document.documentElement.dataset.theme =
+          savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : 'dark'
+      } catch {
+        document.documentElement.dataset.theme = 'dark'
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

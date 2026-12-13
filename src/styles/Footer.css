@@ -1,0 +1,56 @@
+/* Transparent on purpose: the footer merges with the page. */
+.footer {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  max-width: var(--container-wide);
+  margin-inline: auto;
+  padding: var(--space-24) var(--gutter-sm) var(--space-8);
+}
+
+.footer-intro { display: flex; flex-direction: column; align-items: center; gap: var(--space-6); text-align: center; perspective: 900px; }
+.footer-intro h2 { max-width: 14ch; font: 500 clamp(3rem, 9vw, 7.5rem) / var(--line-height-tight) var(--font-serif); letter-spacing: var(--tracking-tight); transform-origin: bottom; }
+.footer-intro p, .footer-groups, .footer-notice, .footer-base { color: var(--color-text-secondary); font-size: var(--font-size-sm); }
+
+.footer .footer-email {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  font: var(--font-size-3xl) var(--font-serif);
+  text-decoration: none;
+  background: linear-gradient(var(--color-accent), var(--color-accent)) left bottom / 0 1px no-repeat;
+  transition: background-size var(--transition-slow), color var(--transition-fast);
+}
+
+.footer .footer-email:is(:hover, :focus-visible) { background-size: 100% 1px; color: var(--color-accent); }
+
+.footer .footer-action {
+  padding: var(--space-3) var(--space-6);
+  border-radius: var(--radius-full);
+  background: var(--color-accent);
+  color: var(--color-accent-contrast);
+  text-decoration: none;
+  transition: translate var(--transition-base), background-color var(--transition-fast);
+}
+
+.footer .footer-action:is(:hover, :focus-visible) { background: var(--color-accent-hover); translate: 0 -3px; }
+
+.footer-groups { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-8); margin-top: var(--space-24); }
+.footer-groups h3 { margin-bottom: var(--space-3); color: var(--color-text-primary); font-size: inherit; }
+.footer-groups ul { list-style: none; }
+.footer .footer-groups a { display: inline-block; padding-block: var(--space-1); text-decoration: none; }
+.footer .footer-groups a:is(:hover, :focus-visible) { color: var(--color-accent); text-decoration: underline; }
+
+.footer-notice { margin-top: var(--space-12); }
+.footer-base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-3); margin-top: var(--space-4); }
+
+@media (min-width: 48rem) { .footer { padding-inline: var(--gutter-lg); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .footer-intro h2 { animation: footer-rise linear both; animation-timeline: view(); animation-range: entry 0% cover 35%; }
+  }
+}
+
+@keyframes footer-rise { from { opacity: 0.1; transform: translateY(3rem) rotateX(55deg); } }
+
+@media (prefers-reduced-motion: reduce) { .footer .footer-action { translate: none; } }

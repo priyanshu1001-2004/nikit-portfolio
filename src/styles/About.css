@@ -1,0 +1,125 @@
+/* Transparent on purpose: the section merges with the page. */
+.about {
+  position: relative;
+  overflow: clip;
+  display: grid;
+  gap: var(--space-24);
+  max-width: var(--container-wide);
+  margin-inline: auto;
+  padding: var(--space-24) var(--gutter-sm);
+}
+
+.about-intro,
+.about-approach {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-12);
+}
+
+.about-greeting { display: flex; flex-direction: column; margin-bottom: var(--space-8); }
+.about-muted { color: var(--color-text-secondary); }
+.about-text { max-width: 36rem; margin-top: var(--space-6); line-height: var(--line-height-relaxed); }
+
+.about-heading {
+  font: 600 clamp(2.25rem, 5vw, 4rem) / var(--line-height-tight) var(--font-sans);
+  letter-spacing: var(--tracking-tight);
+  perspective: 700px;
+}
+
+.about-word { display: inline-block; transform-origin: 50% 100%; }
+.about-emphasis { font-family: var(--font-serif); font-style: italic; font-weight: 400; color: var(--color-accent); }
+
+.about-actions, .about-socials { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-6); }
+.about-actions { margin-top: var(--space-8); }
+
+.about .about-button {
+  padding: var(--space-3) var(--space-6);
+  border-radius: var(--radius-full);
+  background: var(--color-accent);
+  color: var(--color-accent-contrast);
+  text-decoration: none;
+}
+
+.about .about-button:is(:hover, :focus-visible) { background: var(--color-accent-hover); }
+.about .about-link { display: inline-block; padding-block: var(--space-2); text-decoration: none; }
+.about a.about-link:is(:hover, :focus-visible) { color: var(--color-accent); text-decoration: underline; }
+.about [aria-disabled='true'] { opacity: 0.5; }
+.about .about-cta { margin-top: var(--space-6); }
+
+/* No shape or glow: the canvas uses the page colour, so only the subject shows. */
+.about-portrait {
+  position: relative;
+  width: 100%;
+  height: min(70svh, 30rem);
+  margin: 0;
+  mask-image:
+    linear-gradient(to right, transparent, black 10%, black 90%, transparent),
+    linear-gradient(to bottom, transparent, black 8%, black 82%, transparent);
+  mask-composite: intersect;
+}
+
+.about-portrait img { width: 100%; height: 100%; object-fit: contain; }
+.about-halftone { position: absolute; inset: 0; }
+
+@media (min-width: 64rem) {
+  .about-portrait { height: clamp(30rem, 82svh, 46rem); }
+}
+
+.about-experience { text-align: center; }
+.about-experience ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-4) var(--space-12);
+  margin-top: var(--space-4);
+  font: var(--font-size-2xl) var(--font-serif);
+}
+
+.about-question { font: 500 clamp(2.25rem, 5vw, 4rem) / var(--line-height-tight) var(--font-serif); }
+
+.about-areas { perspective: 800px; font: var(--font-size-3xl) / var(--line-height-snug) var(--font-serif); }
+.about-areas li {
+  padding-block: var(--space-2);
+  transform-origin: left center;
+  transition: transform var(--transition-base), color var(--transition-base);
+}
+.about-areas li:hover { color: var(--color-accent); transform: translateX(var(--space-4)) rotateY(-12deg); }
+
+@media (min-width: 48rem) {
+  .about { padding-inline: var(--gutter-lg); }
+}
+
+@media (min-width: 64rem) {
+  .about-intro { grid-template-columns: 0.85fr 1.15fr; }
+  .about-approach { grid-template-columns: 1.2fr 0.8fr; }
+}
+
+/* Scroll choreography, only where supported and motion is welcome. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .about-word {
+      animation: about-word linear both;
+      animation-timeline: view();
+      animation-range: entry calc(10% + var(--i) * 8%) cover calc(22% + var(--i) * 2%);
+    }
+
+    .about-areas li {
+      animation: about-area linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+  }
+}
+
+@keyframes about-word {
+  from { opacity: 0.15; transform: translateY(0.35em) rotateX(-55deg); }
+}
+
+@keyframes about-area {
+  from { opacity: 0; translate: 40px 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-areas li:hover { transform: none; translate: none; }
+}

@@ -1,0 +1,10 @@
+.hero-field {
+  position: absolute;
+  z-index: -1;
+  inset: auto 0 0;
+  width: 100%;
+  height: 65%;
+  pointer-events: none;
+  color: var(--color-accent);
+  mask-image: linear-gradient(to bottom, transparent, black 40%, black 70%, transparent);
+}

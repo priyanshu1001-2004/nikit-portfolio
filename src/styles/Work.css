@@ -1,0 +1,47 @@
+.work { overflow: clip; max-width: var(--container-wide); margin-inline: auto; padding: var(--space-24) var(--gutter-sm); }
+.work-header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-4); color: var(--color-text-secondary); font-size: var(--font-size-sm); }
+.work-header h2 { color: var(--color-accent); font-size: inherit; }
+.work-list { list-style: none; margin-top: var(--space-8); }
+.work-list li { perspective: 1000px; }
+
+.work .work-row { display: grid; gap: var(--space-3); align-items: center; padding-block: var(--space-8); text-decoration: none; transition: opacity var(--transition-base); }
+.work-name { font: 500 clamp(1.8rem, 4vw, 3.5rem) / var(--line-height-tight) var(--font-serif); transition: color var(--transition-base), translate var(--transition-base); }
+.work-meta { display: flex; flex-direction: column; color: var(--color-text-secondary); font-size: var(--font-size-sm); }
+
+.work-deck { display: flex; flex-wrap: wrap; gap: var(--space-2); perspective: 700px; }
+.work-deck img { width: clamp(4rem, 7vw, 6.5rem); aspect-ratio: 1; object-fit: cover; border-radius: var(--radius-md); }
+
+.work-row:focus-visible .work-name { color: var(--color-accent); }
+
+@media (min-width: 64rem) {
+  .work .work-row { grid-template-columns: 1.3fr 0.8fr 1fr; gap: var(--space-8); }
+  .work-deck { flex-wrap: nowrap; justify-content: flex-end; }
+}
+
+/* Mouse users get a stacked deck that fans open. Touch keeps every image flat. */
+@media (hover: hover) and (min-width: 64rem) {
+  .work-deck img {
+    margin-left: -3rem;
+    transform: rotateY(-28deg);
+    box-shadow: 0 1rem 2rem -1rem var(--color-overlay);
+    transition: margin var(--transition-slow), transform var(--transition-slow);
+  }
+  .work-row:is(:hover, :focus-visible) img { margin-left: 0; transform: translateY(-0.5rem) rotateY(0) rotate(calc((var(--i) - 1) * 3deg)); }
+  .work-list:hover .work-row:not(:hover) { opacity: 0.4; }
+  .work-row:hover .work-name { color: var(--color-accent); translate: var(--space-4) 0; }
+}
+
+@media (min-width: 48rem) { .work { padding-inline: var(--gutter-lg); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .work-list li { animation: work-in linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
+  }
+}
+
+@keyframes work-in { from { opacity: 0; transform: perspective(1000px) translateY(3rem) rotateX(-30deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .work-deck img, .work-row:is(:hover, :focus-visible) img { transform: none; }
+  .work-row:hover .work-name { translate: none; }
+}

@@ -1,0 +1,42 @@
+.project-page { overflow: clip; max-width: var(--container-wide); margin-inline: auto; padding: 7rem var(--gutter-sm) var(--space-24); }
+.project-header h1 { font: 500 clamp(2.7rem, 7vw, 6.5rem) / var(--line-height-tight) var(--font-serif); letter-spacing: var(--tracking-tight); }
+.project-header dl { display: flex; flex-wrap: wrap; gap: var(--space-4) var(--space-12); margin-top: var(--space-6); }
+.project-page dt, .project-role, .project-next > span { color: var(--color-text-secondary); font-size: var(--font-size-sm); }
+
+.project-hero { margin: var(--space-12) 0 0; perspective: 1200px; }
+.project-hero img { width: 100%; max-height: 80svh; min-height: 16rem; object-fit: cover; mask-image: linear-gradient(to bottom, black 70%, transparent); }
+
+.project-overview { display: grid; gap: var(--space-6); padding-block: var(--space-16); line-height: var(--line-height-relaxed); }
+.project-overview h2 { font: var(--font-size-3xl) var(--font-serif); }
+.project-role { margin-top: var(--space-4); }
+
+.project-gallery { display: grid; gap: var(--space-8); perspective: 1200px; }
+.project-gallery figure { margin: 0; overflow: clip; border-radius: var(--radius-lg); }
+.project-gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: scale var(--transition-slow); }
+
+.project-page .project-next { display: inline-block; margin-top: var(--space-24); text-decoration: none; }
+.project-next strong { display: block; font: 500 clamp(2rem, 5vw, 4rem) / var(--line-height-tight) var(--font-serif); }
+.project-next strong span { display: inline-block; transition: translate var(--transition-base); }
+.project-next:is(:hover, :focus-visible) strong { color: var(--color-accent); }
+.project-next:is(:hover, :focus-visible) strong span { translate: var(--space-3) 0; }
+
+@media (hover: hover) { .project-gallery figure:hover img { scale: 1.05; } }
+
+@media (min-width: 48rem) {
+  .project-page { padding-inline: var(--gutter-lg); }
+  .project-overview { grid-template-columns: 0.7fr 1.3fr; }
+  .project-gallery { grid-template-columns: 1fr 1fr; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .project-header h1 { animation: project-title 900ms cubic-bezier(0.22, 1, 0.36, 1) both; transform-origin: bottom; }
+  .project-hero { animation: project-hero 1100ms cubic-bezier(0.22, 1, 0.36, 1) 150ms both; }
+
+  @supports (animation-timeline: view()) {
+    .project-gallery figure { animation: project-gallery linear both; animation-timeline: view(); animation-range: entry 0% cover 35%; }
+  }
+}
+
+@keyframes project-title { from { opacity: 0; transform: perspective(700px) translateY(0.4em) rotateX(-55deg); } }
+@keyframes project-hero { from { opacity: 0; transform: perspective(1200px) rotateX(12deg) scale(0.94); } }
+@keyframes project-gallery { from { opacity: 0.1; transform: translateY(3rem) rotateX(18deg); } }

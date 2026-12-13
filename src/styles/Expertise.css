@@ -1,0 +1,89 @@
+/* Transparent on purpose: the section merges with the page. */
+.expertise {
+  overflow: clip;
+  max-width: var(--container-wide);
+  margin-inline: auto;
+  padding: var(--space-24) var(--gutter-sm);
+}
+
+.expertise-eyebrow { color: var(--color-accent); font-size: var(--font-size-sm); }
+
+.expertise-heading {
+  max-width: 18ch;
+  margin-top: var(--space-3);
+  font: 500 clamp(2.5rem, 5vw, 5rem) / var(--line-height-tight) var(--font-serif);
+  letter-spacing: var(--tracking-tight);
+}
+
+.expertise-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-16);
+  margin-top: var(--space-12);
+}
+
+.expertise-label { color: var(--color-text-secondary); font-size: var(--font-size-sm); font-weight: 500; }
+
+.expertise-group {
+  padding-block: var(--space-6);
+  background: radial-gradient(
+    14rem circle at var(--px, 50%) var(--py, 50%),
+    color-mix(in srgb, var(--color-accent) var(--glow, 0%), transparent),
+    transparent
+  );
+}
+
+.expertise-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-8);
+  margin-top: var(--space-4);
+  perspective: 700px;
+  font: var(--font-size-2xl) / var(--line-height-snug) var(--font-serif);
+}
+
+.expertise-skills li { transition: transform var(--transition-base), color var(--transition-base); }
+
+.expertise-tools {
+  margin-top: var(--space-4);
+  perspective: 900px;
+  font: var(--font-size-3xl) / var(--line-height-snug) var(--font-serif);
+}
+
+.expertise-tools li { padding-block: var(--space-3); }
+.expertise-tools span { display: inline-block; transition: translate var(--transition-base), color var(--transition-base); }
+
+@media (hover: hover) {
+  .expertise-group:hover { --glow: 14%; }
+  .expertise-skills li:hover { color: var(--color-accent); transform: translateY(-4px) rotateX(18deg); }
+  .expertise-tools li:hover span { color: var(--color-accent); translate: var(--space-3) 0; }
+}
+
+@media (min-width: 48rem) {
+  .expertise { padding-inline: var(--gutter-lg); }
+}
+
+@media (min-width: 64rem) {
+  .expertise-layout { grid-template-columns: 1.15fr 0.85fr; }
+}
+
+/* Tools roll like a drum as they cross the screen. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .expertise-tools li {
+      transform-origin: center center -60px;
+      animation: expertise-drum linear both;
+      animation-timeline: view();
+    }
+  }
+}
+
+@keyframes expertise-drum {
+  0% { opacity: 0.15; transform: rotateX(-65deg); }
+  25%, 75% { opacity: 1; transform: none; }
+  100% { opacity: 0.15; transform: rotateX(65deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .expertise-skills li:hover, .expertise-tools li:hover span { transform: none; translate: none; }
+}

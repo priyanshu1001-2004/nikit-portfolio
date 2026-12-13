@@ -1,0 +1,90 @@
+/* No transform or filter on the header: either would trap the fixed mobile menu inside it. */
+.navbar { position: fixed; inset: 0 0 auto; z-index: 40; padding-inline: var(--gutter-sm); }
+
+/* Soft fade instead of a bar and border. */
+.navbar::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 -1.5rem;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(var(--color-background) 40%, transparent);
+}
+
+.navbar-pending { opacity: 0; pointer-events: none; }
+.navbar-entered { animation: navbar-enter 650ms cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+
+.navbar-inner { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); height: 5rem; max-width: var(--container-wide); margin-inline: auto; }
+.navbar-identity, .navbar-tools { position: relative; z-index: 2; display: flex; align-items: center; gap: var(--space-3); }
+
+.navbar .navbar-brand { font: var(--font-size-lg) var(--font-serif); text-decoration: none; white-space: nowrap; }
+.navbar-badge { padding: var(--space-1) var(--space-2); border-radius: var(--radius-full); background: var(--color-accent-soft); font-size: 0.625rem; }
+
+.navbar-desktop { display: none; }
+.navbar-desktop ul { display: flex; gap: var(--space-6); list-style: none; }
+
+.navbar .navbar-link { position: relative; display: block; padding-block: var(--space-2); color: var(--color-text-secondary); font-size: var(--font-size-sm); text-decoration: none; }
+.navbar .navbar-link:is(:hover, :focus-visible, [aria-current]) { color: var(--color-text-primary); }
+
+/* Label rolls over like a 3D drum. */
+.navbar-roll { display: block; perspective: 300px; }
+.navbar-roll span { position: relative; display: block; transform-style: preserve-3d; transform-origin: 50% 50% -0.7em; transition: transform 450ms cubic-bezier(0.22, 1, 0.36, 1); }
+.navbar-roll span::after { content: attr(data-text); content: attr(data-text) / ''; position: absolute; inset: 0; color: var(--color-accent); transform-origin: 50% 50% -0.7em; transform: rotateX(-90deg); backface-visibility: hidden; }
+.navbar-link:is(:hover, :focus-visible) .navbar-roll span { transform: rotateX(90deg); }
+
+.navbar-link[aria-current]::after {
+  content: '';
+  position: absolute;
+  bottom: -0.25rem;
+  left: calc(50% - 0.15rem);
+  width: 0.3rem;
+  height: 0.3rem;
+  border-radius: var(--radius-full);
+  background: var(--color-accent);
+  box-shadow: 0 0 0.75rem 0.2rem color-mix(in srgb, var(--color-accent) 50%, transparent);
+}
+
+.navbar-button { position: relative; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 0; border-radius: var(--radius-full); background: transparent; color: var(--color-text-primary); }
+.navbar-button:hover { background: var(--color-accent-soft); color: var(--color-accent); }
+
+.theme-icon { position: absolute; width: 18px; height: 18px; transition: opacity var(--transition-base), transform var(--transition-base); }
+.theme-icon-moon { opacity: 1; }
+.theme-icon-sun { opacity: 0; transform: rotate(35deg) scale(0.65); }
+:root[data-theme='dark'] .theme-icon-sun { opacity: 1; transform: none; }
+:root[data-theme='dark'] .theme-icon-moon { opacity: 0; transform: rotate(-35deg) scale(0.65); }
+
+.menu-lines { position: relative; width: 18px; height: 12px; }
+.menu-lines span { position: absolute; left: 0; width: 18px; height: 1px; background: currentColor; transition: top var(--transition-base), transform var(--transition-base); }
+.menu-lines span:first-child { top: 3px; }
+.menu-lines span:last-child { top: 9px; }
+[aria-expanded='true'] .menu-lines span { top: 6px; transform: rotate(45deg); }
+[aria-expanded='true'] .menu-lines span:last-child { transform: rotate(-45deg); }
+
+.navbar-panel { position: fixed; inset: 0; z-index: 1; overflow-y: auto; padding: 6rem var(--space-6) var(--space-8); background: var(--color-background); perspective: 900px; visibility: hidden; opacity: 0; transition: opacity var(--transition-base), visibility var(--transition-base); }
+.navbar-panel-open { visibility: visible; opacity: 1; }
+.navbar-panel ul { list-style: none; }
+.navbar-panel li { opacity: 0; transform: translateY(1rem) rotateX(-60deg); transform-origin: bottom; transition: opacity var(--transition-base), transform var(--transition-slow); }
+.navbar-panel-open li { opacity: 1; transform: none; transition-delay: calc(var(--i) * 45ms); }
+.navbar .navbar-panel a { display: block; padding-block: var(--space-1); font: clamp(2rem, 9vh, 3.5rem) / var(--line-height-snug) var(--font-serif); text-decoration: none; }
+.navbar .navbar-panel a[aria-current] { color: var(--color-accent); }
+
+@media (min-width: 48rem) { .navbar { padding-inline: var(--gutter-lg); } }
+
+@media (min-width: 80rem) {
+  .navbar-desktop { display: block; margin-right: var(--space-4); }
+  .navbar-menu-button, .navbar-panel { display: none; }
+}
+
+/* Clear at the top of the page, then the fade appears on scroll. */
+@supports (animation-timeline: scroll()) {
+  .navbar::before { animation: navbar-fade linear both; animation-timeline: scroll(root); animation-range: 0 6rem; }
+}
+
+@keyframes navbar-fade { from { opacity: 0; } }
+@keyframes navbar-enter { from { opacity: 0; translate: 0 -8px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar-entered { animation: none; }
+  .navbar-roll span, .navbar-panel li { transform: none; transition-delay: 0s; }
+  .navbar-roll span::after { display: none; }
+}
