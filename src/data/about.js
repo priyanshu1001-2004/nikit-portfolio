@@ -1,3 +1,5 @@
+import portraitImage from '../assets/3d-person.png'
+
 // Preview-only sample links and portrait; replace with Nikit's approved profile details.
 export const aboutData = {
   eyebrow: 'About',
@@ -36,8 +38,7 @@ export const aboutData = {
     'Brand Strategy',
     'Content Strategy',
   ],
-  image:
-    'src/assets/3d-person.jpg',
+  image: portraitImage,
   imageAlt: 'Sample portrait image for the portfolio preview',
   cta: {
     label: 'Browse My Work',

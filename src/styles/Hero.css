@@ -117,15 +117,17 @@
   font-size: var(--font-size-sm);
   text-decoration: none;
   translate: var(--magnet-x, 0) var(--magnet-y, 0);
-  transition: translate 300ms var(--hero-ease), background-color var(--transition-fast);
+  transition: translate 300ms var(--hero-ease), scale var(--transition-fast), background-color var(--transition-fast);
 }
 
 .hero .hero-primary:is(:hover, :focus-visible) { background: var(--color-accent-hover); }
+.hero .hero-primary:active { background: var(--color-accent-hover); scale: 0.98; }
 .hero-arrow { transition: translate var(--transition-base); }
 .hero-primary:is(:hover, :focus-visible) .hero-arrow { translate: 0 3px; }
 
 .hero .hero-secondary { padding-block: var(--space-3); font-size: var(--font-size-sm); }
 .hero .hero-secondary:is(:hover, :focus-visible) { color: var(--color-accent); }
+.hero .hero-secondary:active { color: var(--color-accent); }
 
 .hero-fallback { height: 100%; margin: 0 auto; max-width: 20rem; text-align: center; }
 .hero-fallback img { width: 100%; height: calc(100% - 2rem); object-fit: cover; border-radius: var(--radius-lg); }

@@ -39,11 +39,14 @@
   background: var(--color-accent);
   color: var(--color-accent-contrast);
   text-decoration: none;
+  transition: background-color var(--transition-fast), scale var(--transition-fast);
 }
 
 .about .about-button:is(:hover, :focus-visible) { background: var(--color-accent-hover); }
+.about .about-button:active { background: var(--color-accent-hover); scale: 0.98; }
 .about .about-link { display: inline-block; padding-block: var(--space-2); text-decoration: none; }
 .about a.about-link:is(:hover, :focus-visible) { color: var(--color-accent); text-decoration: underline; }
+.about a.about-link:active { color: var(--color-accent); }
 .about [aria-disabled='true'] { opacity: 0.5; }
 .about .about-cta { margin-top: var(--space-6); }
 

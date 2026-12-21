@@ -1,29 +1,48 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { navigationData } from '../data/navigation'
 import '../styles/Navbar.css'
 
 function Navbar({ theme, onToggleTheme, isIntroFinished, isProjectPage = false }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [activeSection, setActiveSection] = useState('hero')
+  const menuButtonRef = useRef(null)
+  const menuPanelRef = useRef(null)
 
   useEffect(() => {
     const sections = navigationData.links.map((item) => document.getElementById(item.id)).filter(Boolean)
 
     if (isProjectPage || !sections.length) return undefined
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]
+    let frame = 0
+    let settleTimer = 0
+    const updateActiveSection = () => {
+      frame = 0
+      const readingLine = window.innerHeight * 0.35
+      const current = sections.find((section) => {
+        const bounds = section.getBoundingClientRect()
+        return bounds.top <= readingLine && bounds.bottom > readingLine
+      })
 
-        if (visible) setActiveSection(visible.target.id)
-      },
-      { rootMargin: '-20% 0px -55%', threshold: [0, 0.05, 0.25, 0.5] },
-    )
+      if (current) setActiveSection(current.id)
+    }
+    const scheduleUpdate = () => {
+      if (!frame) frame = requestAnimationFrame(updateActiveSection)
+      window.clearTimeout(settleTimer)
+      settleTimer = window.setTimeout(updateActiveSection, 120)
+    }
 
-    sections.forEach((section) => observer.observe(section))
-    return () => observer.disconnect()
+    updateActiveSection()
+    window.addEventListener('scroll', scheduleUpdate, { passive: true })
+    window.addEventListener('scrollend', updateActiveSection, { passive: true })
+    window.addEventListener('resize', scheduleUpdate, { passive: true })
+
+    return () => {
+      cancelAnimationFrame(frame)
+      window.clearTimeout(settleTimer)
+      window.removeEventListener('scroll', scheduleUpdate)
+      window.removeEventListener('scrollend', updateActiveSection)
+      window.removeEventListener('resize', scheduleUpdate)
+    }
   }, [isProjectPage])
 
   // While the menu is open: lock scrolling, and close on Escape or a desktop-width screen.
@@ -31,20 +50,55 @@ function Navbar({ theme, onToggleTheme, isIntroFinished, isProjectPage = false }
     if (!isMenuOpen) return undefined
 
     const desktop = window.matchMedia('(min-width: 80rem)')
-    const close = () => setIsMenuOpen(false)
-    const closeOnEscape = (event) => {
-      if (event.key === 'Escape') close()
+    const menuButton = menuButtonRef.current
+    const menuPanel = menuPanelRef.current
+    const focusTimer = window.setTimeout(() => {
+      if (document.activeElement === menuButton) {
+        menuPanel?.querySelector('a[href]')?.focus()
+      }
+    }, 300)
+    const closeOnDesktop = () => {
+      setIsMenuOpen(false)
+      requestAnimationFrame(() => document.querySelector('.navbar-desktop a')?.focus())
+    }
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setIsMenuOpen(false)
+        menuButton?.focus()
+        return
+      }
+
+      if (event.key !== 'Tab') return
+      const links = menuPanel?.querySelectorAll('a[href]')
+      if (!links?.length) return
+
+      const first = links[0]
+      const last = links[links.length - 1]
+      const focusIsInPanel = menuPanel?.contains(document.activeElement)
+
+      if (!focusIsInPanel || (event.shiftKey && document.activeElement === first)) {
+        event.preventDefault()
+        const destination = event.shiftKey ? last : first
+        destination.focus()
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault()
+        first.focus()
+      }
     }
     const previous = document.body.style.overflow
 
     document.body.style.overflow = 'hidden'
-    window.addEventListener('keydown', closeOnEscape)
-    desktop.addEventListener('change', close)
+    document.addEventListener('keydown', handleKeyDown)
+    desktop.addEventListener('change', closeOnDesktop)
 
     return () => {
+      window.clearTimeout(focusTimer)
       document.body.style.overflow = previous
-      window.removeEventListener('keydown', closeOnEscape)
-      desktop.removeEventListener('change', close)
+      document.removeEventListener('keydown', handleKeyDown)
+      desktop.removeEventListener('change', closeOnDesktop)
+      if (menuPanel?.contains(document.activeElement)) {
+        menuButton?.focus()
+      }
     }
   }, [isMenuOpen])
 
@@ -98,6 +152,7 @@ function Navbar({ theme, onToggleTheme, isIntroFinished, isProjectPage = false }
               aria-expanded={isMenuOpen}
               aria-controls="mobile-navigation"
               aria-label={isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              ref={menuButtonRef}
               onClick={() => setIsMenuOpen((open) => !open)}
             >
               <span className="menu-lines" aria-hidden="true">
@@ -110,21 +165,26 @@ function Navbar({ theme, onToggleTheme, isIntroFinished, isProjectPage = false }
       </div>
 
       {!isProjectPage && (
-        <nav
+        <div
           id="mobile-navigation"
+          ref={menuPanelRef}
           className={isMenuOpen ? 'navbar-panel navbar-panel-open' : 'navbar-panel'}
+          role="dialog"
+          aria-modal={isMenuOpen}
           aria-label="Mobile navigation"
         >
-          <ul>
-            {navigationData.links.map((item, index) => (
-              <li key={item.label} style={{ '--i': index }}>
-                <a href={item.href} onClick={closeMenu} aria-current={current(item.id)}>
-                  {item.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
+          <nav aria-label="Mobile navigation links">
+            <ul>
+              {navigationData.links.map((item, index) => (
+                <li key={item.label} style={{ '--i': index }}>
+                  <a href={item.href} onClick={closeMenu} aria-current={current(item.id)}>
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
       )}
     </header>
   )

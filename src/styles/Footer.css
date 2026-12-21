@@ -22,6 +22,7 @@
 }
 
 .footer .footer-email:is(:hover, :focus-visible) { background-size: 100% 1px; color: var(--color-accent); }
+.footer .footer-email:active { color: var(--color-accent); }
 
 .footer .footer-action {
   padding: var(--space-3) var(--space-6);
@@ -29,16 +30,18 @@
   background: var(--color-accent);
   color: var(--color-accent-contrast);
   text-decoration: none;
-  transition: translate var(--transition-base), background-color var(--transition-fast);
+  transition: translate var(--transition-base), scale var(--transition-fast), background-color var(--transition-fast);
 }
 
 .footer .footer-action:is(:hover, :focus-visible) { background: var(--color-accent-hover); translate: 0 -3px; }
+.footer .footer-action:active { background: var(--color-accent-hover); scale: 0.98; }
 
 .footer-groups { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-8); margin-top: var(--space-24); }
 .footer-groups h3 { margin-bottom: var(--space-3); color: var(--color-text-primary); font-size: inherit; }
 .footer-groups ul { list-style: none; }
 .footer .footer-groups a { display: inline-block; padding-block: var(--space-1); text-decoration: none; }
 .footer .footer-groups a:is(:hover, :focus-visible) { color: var(--color-accent); text-decoration: underline; }
+.footer .footer-groups a:active { color: var(--color-accent); }
 
 .footer-notice { margin-top: var(--space-12); }
 .footer-base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-3); margin-top: var(--space-4); }

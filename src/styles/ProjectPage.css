@@ -18,6 +18,7 @@
 .project-next strong { display: block; font: 500 clamp(2rem, 5vw, 4rem) / var(--line-height-tight) var(--font-serif); }
 .project-next strong span { display: inline-block; transition: translate var(--transition-base); }
 .project-next:is(:hover, :focus-visible) strong { color: var(--color-accent); }
+.project-next:active strong { color: var(--color-accent); }
 .project-next:is(:hover, :focus-visible) strong span { translate: var(--space-3) 0; }
 
 @media (hover: hover) { .project-gallery figure:hover img { scale: 1.05; } }

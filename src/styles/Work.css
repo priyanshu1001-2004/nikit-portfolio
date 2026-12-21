@@ -12,6 +12,7 @@
 .work-deck img { width: clamp(4rem, 7vw, 6.5rem); aspect-ratio: 1; object-fit: cover; border-radius: var(--radius-md); }
 
 .work-row:focus-visible .work-name { color: var(--color-accent); }
+.work-row:active .work-name { color: var(--color-accent); }
 
 @media (min-width: 64rem) {
   .work .work-row { grid-template-columns: 1.3fr 0.8fr 1fr; gap: var(--space-8); }

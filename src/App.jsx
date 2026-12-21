@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import IntroLoader from './components/IntroLoader'
 import Navbar from './components/Navbar'
+import OrbitBuddy from './components/OrbitBuddy'
 import Hero from './sections/Hero'
 import About from './sections/About'
 import Work from './sections/Work'
@@ -75,6 +76,7 @@ function App() {
   return (
     <>
       <IntroLoader onFinished={handleIntroFinished} />
+      <OrbitBuddy isIntroFinished={!isIntroVisible} />
       <Navbar
         theme={theme}
         onToggleTheme={toggleTheme}

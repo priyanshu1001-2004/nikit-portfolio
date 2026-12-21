@@ -1,0 +1,267 @@
+.orbit-buddy {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 30;
+  display: grid;
+  width: 5rem;
+  height: 5rem;
+  place-items: center;
+  pointer-events: none;
+  perspective: 500px;
+}
+
+.orbit-buddy__button {
+  position: relative;
+  display: grid;
+  width: 4.5rem;
+  height: 4.5rem;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-text-primary);
+  cursor: pointer;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.orbit-buddy__ring {
+  position: absolute;
+  width: 4.45rem;
+  height: 1.65rem;
+  border: 1px solid color-mix(in srgb, var(--color-accent) 72%, var(--color-text-secondary));
+  border-radius: 50%;
+  transform: rotateX(68deg) rotateZ(-22deg);
+  transition: transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.orbit-buddy__planet {
+  position: relative;
+  display: grid;
+  width: 2.85rem;
+  height: 2.85rem;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--color-text-primary) 20%, transparent);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 31% 24%, color-mix(in srgb, var(--color-surface) 90%, white) 0, transparent 31%),
+    radial-gradient(circle at 70% 78%, color-mix(in srgb, var(--color-background) 36%, transparent) 0, transparent 54%),
+    linear-gradient(
+      145deg,
+      color-mix(in srgb, var(--color-accent) 68%, var(--color-text-primary)),
+      var(--color-accent) 55%,
+      var(--color-surface-muted)
+    );
+  box-shadow:
+    inset -7px -8px 13px color-mix(in srgb, var(--color-background) 34%, transparent),
+    inset 3px 3px 7px color-mix(in srgb, var(--color-text-inverse) 24%, transparent),
+    0 7px 16px color-mix(in srgb, var(--color-background) 36%, transparent);
+  transform: translateZ(0);
+  transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+  animation: orbit-buddy-float 5.6s ease-in-out infinite;
+}
+
+.orbit-buddy__face {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.34rem;
+  transform: translateY(0.12rem);
+  transition: transform 300ms ease;
+}
+
+.orbit-buddy__eye {
+  width: 0.22rem;
+  height: 0.34rem;
+  border-radius: 50%;
+  background: var(--color-background);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--color-text-primary) 45%, transparent);
+  transform: translate(var(--gaze-x, 0), var(--gaze-y, 0));
+  transition:
+    transform 160ms ease,
+    height 220ms ease;
+}
+
+.orbit-buddy__mouth {
+  position: absolute;
+  top: 0.43rem;
+  left: 50%;
+  width: 0.32rem;
+  height: 0.15rem;
+  border-bottom: 1px solid var(--color-background);
+  border-radius: 0 0 50% 50%;
+  transform: translateX(-50%);
+  transition:
+    width 300ms ease,
+    height 300ms ease;
+}
+
+.orbit-buddy__message {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% - 0.1rem);
+  width: max-content;
+  max-width: min(12rem, 70vw);
+  padding: 0.55rem 0.8rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-xs);
+  line-height: var(--line-height-normal);
+  box-shadow: 0 5px 16px color-mix(in srgb, var(--color-background) 24%, transparent);
+  animation: orbit-buddy-message-in 250ms ease both;
+  pointer-events: none;
+}
+
+.orbit-buddy--idle .orbit-buddy__message {
+  display: none;
+}
+
+.orbit-buddy--curious .orbit-buddy__planet {
+  transform: rotateY(-12deg) rotateX(7deg) scale(1.04);
+}
+
+.orbit-buddy--curious .orbit-buddy__face {
+  transform: translate(0.1rem, 0.12rem);
+}
+
+.orbit-buddy--curious .orbit-buddy__ring {
+  transform: rotateX(68deg) rotateZ(-38deg) scale(1.04);
+}
+
+.orbit-buddy--happy .orbit-buddy__planet {
+  animation: orbit-buddy-happy 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.orbit-buddy--happy .orbit-buddy__ring {
+  transform: rotateX(68deg) rotateZ(8deg);
+}
+
+.orbit-buddy--happy .orbit-buddy__eye {
+  height: 0.25rem;
+}
+
+.orbit-buddy--happy .orbit-buddy__mouth {
+  width: 0.42rem;
+  height: 0.22rem;
+}
+
+.orbit-buddy--exploring .orbit-buddy__planet {
+  transform: rotateY(14deg) rotateX(-8deg);
+}
+
+.orbit-buddy--exploring .orbit-buddy__ring {
+  transform: rotateX(68deg) rotateZ(5deg);
+}
+
+.orbit-buddy--greeting .orbit-buddy__planet {
+  animation: orbit-buddy-greet 750ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.orbit-buddy--greeting .orbit-buddy__ring {
+  transform: rotateX(68deg) rotateZ(12deg);
+}
+
+.orbit-buddy--goodbye .orbit-buddy__planet {
+  transform: translateY(-0.25rem) rotateZ(-12deg) scale(0.96);
+}
+
+.orbit-buddy--goodbye .orbit-buddy__ring {
+  transform: rotateX(68deg) rotateZ(-42deg) scale(0.94);
+}
+
+.orbit-buddy__button:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 4px;
+}
+
+@keyframes orbit-buddy-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+
+  50% {
+    translate: 0 -0.22rem;
+  }
+}
+
+@keyframes orbit-buddy-happy {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  45% {
+    transform: scale(1.12) rotateZ(5deg);
+  }
+}
+
+@keyframes orbit-buddy-greet {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  45% {
+    transform: scale(1.08) rotateZ(-5deg);
+  }
+}
+
+@keyframes orbit-buddy-message-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.25rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 40rem) {
+  .orbit-buddy {
+    right: max(0.65rem, env(safe-area-inset-right));
+    bottom: max(0.65rem, env(safe-area-inset-bottom));
+    width: 3.75rem;
+    height: 3.75rem;
+  }
+
+  .orbit-buddy__button {
+    width: 3.75rem;
+    height: 3.75rem;
+  }
+
+  .orbit-buddy__ring {
+    width: 3.7rem;
+    height: 1.4rem;
+  }
+
+  .orbit-buddy__planet {
+    width: 2.35rem;
+    height: 2.35rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-buddy__planet {
+    animation: none;
+  }
+
+  .orbit-buddy__message {
+    animation: none;
+  }
+
+  .orbit-buddy__planet,
+  .orbit-buddy__ring,
+  .orbit-buddy__face,
+  .orbit-buddy__eye,
+  .orbit-buddy__mouth {
+    transition: none;
+  }
+}

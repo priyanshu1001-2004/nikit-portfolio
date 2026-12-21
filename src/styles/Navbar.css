@@ -44,8 +44,9 @@
   box-shadow: 0 0 0.75rem 0.2rem color-mix(in srgb, var(--color-accent) 50%, transparent);
 }
 
-.navbar-button { position: relative; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 0; border-radius: var(--radius-full); background: transparent; color: var(--color-text-primary); }
+.navbar-button { position: relative; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 0; border-radius: var(--radius-full); background: transparent; color: var(--color-text-primary); transition: color var(--transition-fast), background-color var(--transition-fast), transform var(--transition-fast); }
 .navbar-button:hover { background: var(--color-accent-soft); color: var(--color-accent); }
+.navbar-button:active { background: var(--color-accent-soft); color: var(--color-accent); transform: scale(0.94); }
 
 .theme-icon { position: absolute; width: 18px; height: 18px; transition: opacity var(--transition-base), transform var(--transition-base); }
 .theme-icon-moon { opacity: 1; }
@@ -65,8 +66,9 @@
 .navbar-panel ul { list-style: none; }
 .navbar-panel li { opacity: 0; transform: translateY(1rem) rotateX(-60deg); transform-origin: bottom; transition: opacity var(--transition-base), transform var(--transition-slow); }
 .navbar-panel-open li { opacity: 1; transform: none; transition-delay: calc(var(--i) * 45ms); }
-.navbar .navbar-panel a { display: block; padding-block: var(--space-1); font: clamp(2rem, 9vh, 3.5rem) / var(--line-height-snug) var(--font-serif); text-decoration: none; }
+.navbar .navbar-panel a { display: block; padding-block: var(--space-1); font: clamp(2rem, 9vh, 3.5rem) / var(--line-height-snug) var(--font-serif); text-decoration: none; transition: color var(--transition-fast), translate var(--transition-fast); }
 .navbar .navbar-panel a[aria-current] { color: var(--color-accent); }
+.navbar .navbar-panel a:active { color: var(--color-accent); translate: var(--space-2) 0; }
 
 @media (min-width: 48rem) { .navbar { padding-inline: var(--gutter-lg); } }
 
