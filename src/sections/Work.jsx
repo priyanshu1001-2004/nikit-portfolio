@@ -19,7 +19,7 @@ function Work() {
                 <span>{project.year}</span>
               </span>
               <span className="work-deck" aria-hidden="true">
-                {project.images.map((image, index) => (
+                {(project.images ?? []).slice(0, 3).map((image, index) => (
                   <img key={image.src} src={image.src} alt="" loading="lazy" style={{ '--i': index }} />
                 ))}
               </span>

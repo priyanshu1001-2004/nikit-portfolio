@@ -8,6 +8,10 @@ import Work from './sections/Work'
 import Experience from './sections/Experience'
 import Expertise from './sections/Expertise'
 import Education from './sections/Education'
+import BrandCoverage from './sections/BrandCoverage'
+import PaidAdvertising from './sections/PaidAdvertising'
+import Production from './sections/Production'
+import ClientServicing from './sections/ClientServicing'
 import Contact from './sections/Footer'
 import ProjectPage from './sections/ProjectPage'
 import { projectData } from './data/projects'
@@ -57,7 +61,7 @@ function App() {
       return
     }
 
-    document.title = 'Nikit Mathur — Sales & Digital Marketing Specialist'
+    document.title = 'Nikit Mathur — Digital Marketing Lead'
     if (window.location.hash === '#work') {
       window.requestAnimationFrame(() => {
         document.getElementById('work')?.scrollIntoView()
@@ -94,8 +98,12 @@ function App() {
             <About />
             <Expertise />
             <Experience />
+            <BrandCoverage />
+            <PaidAdvertising />
+            <Production />
             <Work />
             <Education />
+            <ClientServicing />
           </main>
           <Contact />
         </>

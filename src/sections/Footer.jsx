@@ -24,6 +24,9 @@ function Footer() {
         <a className="footer-email" href={`mailto:${contact.email}`}>
           {contact.email}
         </a>
+        <a className="footer-email" href={`tel:+91${contact.phone}`}>
+          +91 {contact.phone}
+        </a>
         <a className="footer-action" href={action.href}>
           {action.label} <span aria-hidden="true">↗</span>
         </a>
@@ -40,7 +43,6 @@ function Footer() {
               <li key={link.label}>
                 <a href={link.href} target="_blank" rel="noreferrer">
                   {link.label}
-                  {previewNotice && <span className="sr-only"> (sample destination)</span>}
                 </a>
               </li>
             ))}

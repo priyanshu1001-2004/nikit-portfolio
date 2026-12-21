@@ -23,15 +23,13 @@ function useThemeColors() {
 }
 
 function SocialLink({ link }) {
-  const name = link.label.replace(/ sample destination$/, '')
-
   if (!link.href) {
-    return <span className="about-link" aria-disabled="true">{name}</span>
+    return <span className="about-link" aria-disabled="true">{link.label}</span>
   }
 
   return (
     <a className="about-link" href={link.href} aria-label={link.label} target="_blank" rel="noreferrer">
-      {name} <span aria-hidden="true">↗</span>
+      {link.label} <span aria-hidden="true">↗</span>
     </a>
   )
 }

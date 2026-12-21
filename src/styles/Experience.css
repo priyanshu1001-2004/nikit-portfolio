@@ -77,6 +77,43 @@
   font-size: var(--font-size-xs);
 }
 
+.experience-accounts {
+  margin-top: var(--space-8);
+  padding-top: var(--space-12);
+  border-top: 1px solid var(--color-border);
+}
+
+.experience-accounts h3 {
+  margin-bottom: var(--space-6);
+  color: var(--color-accent);
+  font: 600 var(--font-size-2xl) / var(--line-height-snug) var(--font-serif);
+}
+
+.experience-brand-list {
+  display: grid;
+  gap: var(--space-2);
+  list-style: none;
+  margin-bottom: var(--space-12);
+  color: var(--color-text-secondary);
+}
+
+.experience-paid-list {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.experience-paid-list div {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+  padding-block: var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+  font-size: var(--font-size-sm);
+}
+
+.experience-paid-list dt { color: var(--color-text-primary); }
+.experience-paid-list dd { margin: 0; color: var(--color-text-secondary); }
+
 @media (hover: hover) {
   .experience-body:hover { --glow: 12%; }
 }
@@ -84,6 +121,8 @@
 @media (min-width: 48rem) {
   .experience { padding-inline: var(--gutter-lg); }
   .experience-body { grid-template-columns: 14rem minmax(0, 1fr); gap: var(--space-8); }
+  .experience-brand-list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-8); }
+  .experience-paid-list div { grid-template-columns: minmax(0, 1.4fr) 1fr 1fr; }
 }
 
 @media (prefers-reduced-motion: no-preference) {

@@ -10,6 +10,13 @@
 .project-overview h2 { font: var(--font-size-3xl) var(--font-serif); }
 .project-role { margin-top: var(--space-4); }
 
+.project-links { padding-top: var(--space-12); }
+.project-links h2 { margin-bottom: var(--space-6); font: var(--font-size-3xl) var(--font-serif); }
+.project-links ul { list-style: none; border-top: 1px solid var(--color-border); }
+.project-links li { border-bottom: 1px solid var(--color-border); }
+.project-links a { display: flex; justify-content: space-between; gap: var(--space-4); padding-block: var(--space-4); text-decoration: none; }
+.project-links a:is(:hover, :focus-visible) { color: var(--color-accent); }
+
 .project-gallery { display: grid; gap: var(--space-8); perspective: 1200px; }
 .project-gallery figure { margin: 0; overflow: clip; border-radius: var(--radius-lg); }
 .project-gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: scale var(--transition-slow); }

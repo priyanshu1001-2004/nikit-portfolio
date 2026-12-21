@@ -1,11 +1,10 @@
-// The availability line is sample preview copy, not a confirmed status.
 export const heroData = {
   edition: 'Portfolio / 2026',
   name: 'NIKIT MATHUR',
-  role: 'Sales & Digital Marketing Specialist',
-  supportingLine: 'Turning Attention Into Action.',
+  role: 'DIGITAL MARKETING LEAD',
+  supportingLine: 'Strategy • Content • Performance',
   introduction:
-    'A focused approach to brand attention, customer journeys, and measurable growth.',
+    'Performance marketing, social media management and content production across agency, hospitality, automotive and technology brands.',
   secondaryAction: {
     label: 'Get In Touch',
     href: '#contact',
@@ -14,25 +13,25 @@ export const heroData = {
     label: 'Explore My Work',
     href: '#work',
   },
-  availability: 'Open to selected projects · Sample',
+  availability: 'Mumbai, India',
   carousel: [
     {
-      src: 'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=82',
-      alt: 'Contemporary creative workspace with warm natural light',
-      title: 'Brand Atmosphere',
-      subtitle: 'Creative direction',
+      src: 'https://i.ytimg.com/vi/C85hKZcJ1Wc/maxresdefault.jpg',
+      alt: 'MGOH video campaign',
+      title: 'MGOH',
+      subtitle: 'Video production',
     },
     {
-      src: 'https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1200&q=82',
-      alt: 'Marketing team collaborating around a table',
-      title: 'Campaign Strategy',
-      subtitle: 'Audience and insight',
+      src: 'https://i.ytimg.com/vi/8mVcEfHvjjo/maxresdefault.jpg',
+      alt: 'Social Scoop AI video',
+      title: 'Social Scoop',
+      subtitle: 'AI video',
     },
     {
-      src: 'https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=1200&q=82',
-      alt: 'Professional team reviewing work on a laptop',
-      title: 'Digital Experience',
-      subtitle: 'Journey and conversion',
+      src: 'https://i.ytimg.com/vi/rOr-9pB6mVQ/maxresdefault.jpg',
+      alt: 'Social Scoop AI-assisted video',
+      title: 'Social Scoop',
+      subtitle: 'AI-assisted production',
     },
   ],
 }

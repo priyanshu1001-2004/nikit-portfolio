@@ -4,7 +4,7 @@ import '../styles/ProjectPage.css'
 function ProjectPage({ project }) {
   const projectIndex = projectData.findIndex((item) => item.slug === project.slug)
   const nextProject = projectData[(projectIndex + 1) % projectData.length]
-  const [heroImage, ...galleryImages] = project.images
+  const [heroImage, ...galleryImages] = project.images ?? []
   const meta = [
     ['Category', project.category],
     ['Client', project.client],
@@ -50,6 +50,21 @@ function ProjectPage({ project }) {
               </figure>
             ))}
           </div>
+        </section>
+      )}
+
+      {project.links?.length > 0 && (
+        <section className="project-links" aria-label="Work samples">
+          <h2>Work samples</h2>
+          <ul>
+            {project.links.map((link) => (
+              <li key={link.href}>
+                <a href={link.href} target="_blank" rel="noreferrer">
+                  {link.label} <span aria-hidden="true">↗</span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </section>
       )}
 

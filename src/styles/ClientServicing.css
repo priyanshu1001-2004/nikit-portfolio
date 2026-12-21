@@ -1,0 +1,60 @@
+.client-servicing {
+  max-width: var(--container-wide);
+  margin-inline: auto;
+  padding: var(--space-24) var(--gutter-sm);
+  overflow: clip;
+}
+
+.client-servicing-eyebrow,
+.publication-notes > p { color: var(--color-accent); font-size: var(--font-size-sm); }
+.client-servicing header h2 {
+  max-width: 18ch;
+  margin-top: var(--space-3);
+  font: 500 clamp(2.5rem, 5vw, 5rem) / var(--line-height-tight) var(--font-serif);
+}
+
+.client-servicing-grid {
+  display: grid;
+  gap: var(--space-4);
+  list-style: none;
+  margin-top: var(--space-16);
+}
+
+.client-servicing-grid li {
+  position: relative;
+  min-height: 14rem;
+  padding: var(--space-6);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  transform-style: preserve-3d;
+  transition: transform var(--transition-slow), border-color var(--transition-base);
+}
+.client-servicing-grid li:hover {
+  border-color: var(--color-accent);
+  transform: perspective(900px) translateZ(18px) rotateX(-3deg);
+}
+.client-servicing-grid li > span { color: var(--color-accent); font: var(--font-size-sm) var(--font-mono); }
+.client-servicing-grid h3 { margin-top: var(--space-12); font: 600 var(--font-size-xl) / var(--line-height-snug) var(--font-serif); }
+.client-servicing-grid p { margin-top: var(--space-3); color: var(--color-text-secondary); }
+
+.publication-notes {
+  margin-top: var(--space-16);
+  padding: var(--space-8);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-muted);
+}
+.publication-notes h2 { max-width: 20ch; margin-top: var(--space-3); font: 500 clamp(2rem, 4vw, 3.5rem) / var(--line-height-tight) var(--font-serif); }
+.publication-notes ul { display: grid; gap: var(--space-3); margin-top: var(--space-8); padding-left: 1.25rem; color: var(--color-text-secondary); }
+
+@media (min-width: 48rem) {
+  .client-servicing { padding-inline: var(--gutter-lg); }
+  .client-servicing-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .publication-notes { padding: var(--space-12); }
+  .publication-notes ul { grid-template-columns: 1fr 1fr; column-gap: var(--space-12); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .client-servicing-grid li { transform: none; }
+}

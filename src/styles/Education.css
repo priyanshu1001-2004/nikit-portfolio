@@ -41,6 +41,10 @@
   .education-grid { grid-template-columns: 1fr 1fr; column-gap: var(--space-20); }
 }
 
+@media (min-width: 64rem) {
+  .education-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     .education-item { animation: education-open linear both; animation-timeline: view(); animation-range: entry 0% cover 30%; }

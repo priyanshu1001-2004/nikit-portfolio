@@ -1,45 +1,44 @@
 import portraitImage from '../assets/3d-person.png'
 
-// Preview-only sample links and portrait; replace with Nikit's approved profile details.
 export const aboutData = {
   eyebrow: 'About',
   greetingName: "Hey, I'm Nikit.",
-  greetingRole: 'Sales & Digital Marketing Specialist',
+  greetingRole: 'Digital Marketing Lead',
   headingPrefix: 'Obsessed with creating',
   headingEmphasis: 'timeless',
-  headingSuffix: 'digital experiences.',
+  headingSuffix: 'brand stories.',
   introduction:
-    "I'm a Sales & Digital Marketing Specialist with experience across digital marketing, social media, entertainment marketing and luxury automotive.",
+    "I'm a digital marketing and social media professional with experience across agency, entertainment, automotive and technology environments.",
   approachHeading: 'What makes my approach',
   approach:
-    'I combine audience insight, creative thinking and digital marketing strategy to build clear, tailored brand experiences. By aligning SEO, social media, paid advertising, reputation management and analytics, I help businesses communicate with purpose.',
+    'I combine hands-on creative execution with paid media and client-facing coordination. From planning and on-location shoots to Meta and Google campaigns, content production and community management, I turn brand ideas into focused digital work.',
   socialProofLabel: 'Experience across',
   socialProof: [
-    'Digital Marketing',
-    'Social Media',
+    'Agency',
     'Entertainment',
-    'Luxury Automotive',
+    'Automotive',
+    'Technology',
+    'Hospitality',
   ],
   socialLinks: [
-    { label: 'LinkedIn sample destination', href: 'https://www.linkedin.com/' },
-    { label: 'Instagram sample destination', href: 'https://www.instagram.com/' },
+    { label: 'Portfolio', href: 'https://nikit.pryso.in' },
   ],
   contactAction: {
     label: 'Get In Touch',
     href: '#contact',
   },
   areas: [
-    'SEO',
-    'Social Media Marketing',
-    'PPC & Paid Advertising',
-    'Online Reputation Management',
-    'Google Analytics',
-    'Google Tag Manager',
-    'Brand Strategy',
-    'Content Strategy',
+    'Social media strategy',
+    'Meta Ads',
+    'Google Ads',
+    'Content production',
+    'Video editing',
+    'On-location shoots',
+    'Client servicing',
+    'Brand management',
   ],
   image: portraitImage,
-  imageAlt: 'Sample portrait image for the portfolio preview',
+  imageAlt: 'Nikit Mathur portfolio portrait',
   cta: {
     label: 'Browse My Work',
     href: '#work',

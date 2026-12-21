@@ -1,22 +1,21 @@
-// Preview-only contact details and destinations; replace before publishing.
 export const contactData = {
   heading: 'Let’s build something amazing.',
   introduction:
-    'Have a project or collaboration in mind? I’d be glad to hear from you.',
-  previewNotice: 'Preview mode · Portfolio details and links shown here are sample content.',
+    'For client enquiries, marketing collaborations or portfolio conversations, reach out directly.',
+  previewNotice: '',
   location: {
     label: 'Location',
-    value: 'India · Sample location',
+    value: 'Mumbai, India',
   },
   contact: {
     label: 'Contact',
-    email: 'nikit.mathur@example.com',
+    email: 'Nikitmathur12@gmail.com',
+    phone: '9004924921',
   },
   social: {
     label: 'Social',
     links: [
-      { label: 'LinkedIn', href: 'https://www.linkedin.com/' },
-      { label: 'Instagram', href: 'https://www.instagram.com/' },
+      { label: 'Portfolio', href: 'https://nikit.pryso.in' },
     ],
   },
   helpfulLinks: {
@@ -25,6 +24,9 @@ export const contactData = {
       { label: 'About', href: '#about' },
       { label: 'Expertise', href: '#expertise' },
       { label: 'Experience', href: '#experience' },
+      { label: 'Accounts', href: '#accounts' },
+      { label: 'Advertising', href: '#advertising' },
+      { label: 'Production', href: '#production' },
       { label: 'Work', href: '#work' },
       { label: 'Education', href: '#education' },
     ],
@@ -34,6 +36,6 @@ export const contactData = {
     href: '#work',
   },
   copyright: 'Nikit Mathur',
-  footerNote: 'Sales & Digital Marketing Specialist',
+  footerNote: 'Digital Marketing Lead',
   backToTopLabel: 'Back to top',
 }
